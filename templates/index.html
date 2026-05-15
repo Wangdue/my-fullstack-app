@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>내 첫 풀스택 앱</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>📝 내 메모장</h1>
+
+      <form action="/add" method="post">
+        <input
+          type="text"
+          name="note"
+          placeholder="메모를 입력하세요..."
+          required
+        />
+        <button type="submit">추가</button>
+      </form>
+
+      <ul>
+        {% for note in notes %}
+        <li>{{ note }}</li>
+        {% else %}
+        <li class="empty">아직 메모가 없어요!</li>
+        {% endfor %}
+      </ul>
+    </div>
+  </body>
+</html>
